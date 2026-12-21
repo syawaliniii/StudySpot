@@ -1,25 +1,245 @@
+
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/maps"></ion-back-button>
+      <ion-back-button defaultHref="/tabs/tab3"></ion-back-button>
     </ion-buttons>
-    <ion-title>createpoint</ion-title>
+    <ion-title>Tambah StudySpot</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <div id="mapcreate" style="height: 400px;"></div>
-  <ion-item>
-    <ion-label position="floating">Name</ion-label>
-    <ion-input [(ngModel)]="name"></ion-input>
-  </ion-item>
-  <ion-item>
-    <ion-label position="floating">Coordinates</ion-label>
-    <ion-input [(ngModel)]="coordinates"></ion-input>
-  </ion-item>
-  <ion-item>
-    <ion-label position="floating">Description</ion-label>
-    <ion-textarea [(ngModel)]="description"></ion-textarea>
-  </ion-item>
-  <ion-button expand="full" (click)="save()">Save</ion-button>
+
+  <div class="ion-padding">
+
+    <h2>Tambahkan Lokasi Baru</h2>
+    <p>
+      Bagikan tempat belajar atau coworking yang bisa
+      dimanfaatkan mahasiswa UGM.
+    </p>
+
+    <!-- Peta Lokasi -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Pilih Lokasi</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p>
+          Geser penanda pada peta untuk menentukan
+          koordinat lokasi StudySpot.
+        </p>
+
+        <div id="mapcreate" style="height: 350px;"></div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Informasi StudySpot -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Informasi StudySpot</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <!-- Nama -->
+        <ion-item>
+          <ion-input
+            label="Nama StudySpot"
+            labelPlacement="stacked"
+            placeholder="Contoh: Perpustakaan UGM"
+            [(ngModel)]="name">
+          </ion-input>
+        </ion-item>
+
+        <!-- Kategori -->
+        <ion-item>
+          <ion-select
+            label="Kategori StudySpot"
+            labelPlacement="stacked"
+            placeholder="Pilih kategori"
+            [(ngModel)]="category">
+
+            <ion-select-option value="Individual Study Space">
+              Individual Study Space
+            </ion-select-option>
+
+            <ion-select-option value="Collaborative Study Space">
+              Collaborative Study Space
+            </ion-select-option>
+
+            <ion-select-option value="Outdoor Study Space">
+              Outdoor Study Space
+            </ion-select-option>
+
+            <ion-select-option value="Coworking Space">
+              Coworking Space
+            </ion-select-option>
+
+          </ion-select>
+        </ion-item>
+
+        <!-- Koordinat -->
+        <ion-item>
+          <ion-input
+            label="Koordinat Lokasi"
+            labelPlacement="stacked"
+            placeholder="Pilih lokasi pada peta"
+            [(ngModel)]="coordinates">
+          </ion-input>
+        </ion-item>
+
+        <!-- Deskripsi -->
+        <ion-item>
+          <ion-textarea
+            label="Deskripsi"
+            labelPlacement="stacked"
+            placeholder="Jelaskan fasilitas dan kondisi tempat"
+            [(ngModel)]="description"
+            rows="4">
+          </ion-textarea>
+        </ion-item>
+
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Fasilitas StudySpot -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Informasi Fasilitas</ion-card-title>
+        <ion-card-subtitle>
+          Lengkapi informasi fasilitas yang tersedia.
+        </ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <!-- Kapasitas -->
+        <ion-item>
+          <ion-input
+            type="number"
+            label="Kapasitas Tempat"
+            labelPlacement="stacked"
+            placeholder="Contoh: 30 orang"
+            [(ngModel)]="capacity">
+          </ion-input>
+        </ion-item>
+
+        <!-- Wi-Fi -->
+        <ion-item>
+          <ion-select
+            label="Ketersediaan Wi-Fi"
+            labelPlacement="stacked"
+            placeholder="Pilih ketersediaan"
+            [(ngModel)]="wifi">
+
+            <ion-select-option value="Tersedia">
+              Tersedia
+            </ion-select-option>
+
+            <ion-select-option value="Tidak tersedia">
+              Tidak tersedia
+            </ion-select-option>
+
+          </ion-select>
+        </ion-item>
+
+        <!-- Stopkontak -->
+        <ion-item>
+          <ion-select
+            label="Ketersediaan Stopkontak"
+            labelPlacement="stacked"
+            placeholder="Pilih ketersediaan"
+            [(ngModel)]="outlet">
+
+            <ion-select-option value="Tersedia">
+              Tersedia
+            </ion-select-option>
+
+            <ion-select-option value="Tidak tersedia">
+              Tidak tersedia
+            </ion-select-option>
+
+          </ion-select>
+        </ion-item>
+
+        <!-- Tingkat Kebisingan -->
+        <ion-item>
+          <ion-select
+            label="Tingkat Kebisingan"
+            labelPlacement="stacked"
+            placeholder="Pilih tingkat kebisingan"
+            [(ngModel)]="noiseLevel">
+
+            <ion-select-option value="Tenang">
+              Tenang
+            </ion-select-option>
+
+            <ion-select-option value="Sedang">
+              Sedang
+            </ion-select-option>
+
+            <ion-select-option value="Ramai">
+              Ramai
+            </ion-select-option>
+
+          </ion-select>
+        </ion-item>
+
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Upload Foto StudySpot -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Foto StudySpot</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <p>
+          Tambahkan foto untuk memberikan gambaran lokasi.
+        </p>
+
+        <ion-item>
+          <input
+            type="file"
+            accept="image/*"
+            (change)="onImageSelected($event)"
+          />
+        </ion-item>
+
+        <ion-text color="medium">
+          <p style="font-size: 12px;">
+            Format gambar dan ukuran maksimal 2 MB.
+          </p>
+        </ion-text>
+
+        <!-- Preview Foto -->
+        <div *ngIf="selectedImage" style="margin-top: 15px;">
+          <h4>Preview Foto:</h4>
+
+          <img
+            [src]="selectedImage"
+            alt="Preview StudySpot"
+            style="width: 100%; height: 200px; object-fit: cover; border-radius: 12px;"
+          />
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Tombol Simpan -->
+    <ion-button
+      expand="block"
+      class="ion-margin-top"
+      (click)="save()">
+
+      <ion-icon name="save-outline" slot="start"></ion-icon>
+      Simpan StudySpot
+
+    </ion-button>
+
+  </div>
+
 </ion-content>

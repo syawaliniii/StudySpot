@@ -1,30 +1,150 @@
+
 .edit-container {
   padding: 12px;
+  background: #f4f8f5;
+  min-height: 100%;
 }
 
 #edit-map {
   width: 100%;
-  height: 280px;
-  border-radius: 8px;
+  height: 300px;
+  border-radius: 14px;
   z-index: 1;
+  border: 1px solid #e1ebe3;
+  box-shadow: 0 3px 10px rgba(35, 80, 50, 0.08);
 }
 
 .map-hint {
-  margin: 8px 2px 12px;
+  margin: 10px 4px 16px;
   font-size: 12px;
-  color: var(--ion-color-medium);
+  line-height: 1.5;
+  color: #718078;
 }
 
 ion-item {
-  margin-bottom: 8px;
-  --padding-start: 8px;
+  --background: #ffffff;
+  --border-radius: 12px;
+  --padding-start: 12px;
+  --inner-padding-end: 12px;
+  margin: 9px 0;
+  border: 1px solid #e5eee7;
+  border-radius: 12px;
+}
+
+ion-label {
+  color: #315c43;
 }
 
 .save-button {
-  margin-top: 20px;
-  margin-bottom: 16px;
+  margin: 22px 0 18px;
+  --background: #39845b;
+  --background-hover: #2d704b;
+  --border-radius: 12px;
+  --box-shadow: 0 4px 10px rgba(57, 132, 91, 0.18);
+  font-weight: 700;
+  height: 48px;
 }
 
 .loading-message {
-  padding: 12px;
+  padding: 16px;
+  text-align: center;
+  color: #718078;
+}
+
+/* Bagian fasilitas */
+.facility-section {
+  margin: 20px 0;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid #e5eee7;
+  border-radius: 14px;
+
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #174b36;
+    margin: 0 0 6px;
+  }
+
+  p {
+    font-size: 12px;
+    color: #718078;
+    margin: 0 0 12px;
+  }
+
+  ion-item {
+    margin: 8px 0;
+  }
+}
+
+/* Bagian foto StudySpot */
+.photo-section {
+  margin: 22px 0;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid #e5eee7;
+  border-radius: 14px;
+
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #174b36;
+    margin: 0 0 7px;
+  }
+
+  p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #68756d;
+    margin: 0 0 14px;
+  }
+
+  .photo-preview {
+    width: 100%;
+    height: 190px;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    background: #eaf2eb;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .no-photo {
+    width: 100%;
+    height: 150px;
+    border: 1px dashed #b5cbb9;
+    border-radius: 12px;
+    background: #edf4ee;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+
+    ion-icon {
+      font-size: 36px;
+      color: #80a88c;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 13px;
+      color: #849188;
+      margin: 0;
+    }
+  }
+
+  ion-button {
+    --border-radius: 10px;
+    --color: #39845b;
+    --border-color: #39845b;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0;
+  }
 }

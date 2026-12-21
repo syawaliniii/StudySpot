@@ -1,15 +1,17 @@
+
 <ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-back-button defaultHref="/tabs/maps"></ion-back-button>
     </ion-buttons>
-    <ion-title>Edit Point</ion-title>
+    <ion-title>Edit StudySpot</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
+
   <div *ngIf="loading" class="loading-message">
-    Memuat data point...
+    Memuat data StudySpot...
   </div>
 
   <div *ngIf="!loading" class="edit-container">
@@ -22,15 +24,43 @@
 
     <form (ngSubmit)="updatePoint()">
 
+      <!-- Informasi StudySpot -->
       <ion-item>
-        <ion-label position="stacked">Nama Point</ion-label>
+        <ion-label position="stacked">Nama StudySpot</ion-label>
         <ion-input
           type="text"
           [(ngModel)]="name"
           name="name"
-          placeholder="Masukkan nama point"
+          placeholder="Masukkan nama StudySpot"
           required>
         </ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="stacked">Kategori StudySpot</ion-label>
+        <ion-select
+          [(ngModel)]="category"
+          name="category"
+          placeholder="Pilih kategori"
+          interface="popover">
+
+          <ion-select-option value="Individual Study Space">
+            Individual Study Space
+          </ion-select-option>
+
+          <ion-select-option value="Collaborative Study Space">
+            Collaborative Study Space
+          </ion-select-option>
+
+          <ion-select-option value="Outdoor Study Space">
+            Outdoor Study Space
+          </ion-select-option>
+
+          <ion-select-option value="Coworking Space">
+            Coworking Space
+          </ion-select-option>
+
+        </ion-select>
       </ion-item>
 
       <ion-item>
@@ -49,19 +79,141 @@
         <ion-textarea
           [(ngModel)]="description"
           name="description"
-          placeholder="Masukkan deskripsi point"
+          placeholder="Masukkan deskripsi StudySpot"
           rows="3">
         </ion-textarea>
       </ion-item>
 
+      <!-- Fasilitas StudySpot -->
+      <div class="facility-section">
+
+        <h3>Fasilitas StudySpot</h3>
+        <p>Perbarui informasi fasilitas yang tersedia di lokasi ini.</p>
+
+        <ion-item>
+          <ion-label position="stacked">Kapasitas Tempat (Orang)</ion-label>
+          <ion-input
+            type="number"
+            [(ngModel)]="capacity"
+            name="capacity"
+            placeholder="Contoh: 30"
+            min="0">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Ketersediaan WiFi</ion-label>
+          <ion-select
+            [(ngModel)]="wifi"
+            name="wifi"
+            placeholder="Pilih ketersediaan WiFi"
+            interface="popover">
+
+            <ion-select-option value="Tersedia">
+              Tersedia
+            </ion-select-option>
+
+            <ion-select-option value="Tidak tersedia">
+              Tidak tersedia
+            </ion-select-option>
+
+          </ion-select>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Ketersediaan Stopkontak</ion-label>
+          <ion-select
+            [(ngModel)]="outlet"
+            name="outlet"
+            placeholder="Pilih ketersediaan stopkontak"
+            interface="popover">
+
+            <ion-select-option value="Tersedia">
+              Tersedia
+            </ion-select-option>
+
+            <ion-select-option value="Tidak tersedia">
+              Tidak tersedia
+            </ion-select-option>
+
+          </ion-select>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Tingkat Kebisingan</ion-label>
+          <ion-select
+            [(ngModel)]="noiseLevel"
+            name="noiseLevel"
+            placeholder="Pilih tingkat kebisingan"
+            interface="popover">
+
+            <ion-select-option value="Tenang">
+              Tenang
+            </ion-select-option>
+
+            <ion-select-option value="Sedang">
+              Sedang
+            </ion-select-option>
+
+            <ion-select-option value="Ramai">
+              Ramai
+            </ion-select-option>
+
+          </ion-select>
+        </ion-item>
+
+      </div>
+
+      <!-- Foto StudySpot -->
+      <div class="photo-section">
+
+        <h3>Foto StudySpot</h3>
+
+        <p>
+          Kamu dapat mempertahankan foto lama atau menggantinya dengan foto baru.
+        </p>
+
+        <div class="photo-preview" *ngIf="image">
+          <img [src]="image" alt="Preview foto StudySpot">
+        </div>
+
+        <div class="no-photo" *ngIf="!image">
+          <ion-icon name="image-outline"></ion-icon>
+          <p>Belum ada foto StudySpot</p>
+        </div>
+
+        <ion-button
+          expand="block"
+          fill="outline"
+          type="button"
+          (click)="photoInput.click()">
+
+          <ion-icon name="camera-outline" slot="start"></ion-icon>
+          Pilih Foto Baru
+
+        </ion-button>
+
+        <input
+          #photoInput
+          type="file"
+          accept="image/*"
+          (change)="onImageSelected($event)"
+          hidden>
+
+      </div>
+
+      <!-- Tombol Simpan -->
       <ion-button
         expand="block"
         type="submit"
         class="save-button"
         [disabled]="!key">
+
         Simpan Perubahan
+
       </ion-button>
 
     </form>
   </div>
+
 </ion-content>

@@ -1,33 +1,151 @@
+
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      <ion-icon name="person-circle-outline"></ion-icon> Profil
+      <strong>StudySpot</strong>
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-card>
-  <ion-card-header>
-    <ion-card-title>Anissa Syawalinii</ion-card-title>
-    <ion-card-subtitle>24/544263/SV/25365</ion-card-subtitle>
-  </ion-card-header>
 
-  <ion-card-content>
+  <!-- Sapaan -->
+  <div class="welcome-section">
+    <p>Halo, Mahasiswa UGM!</p>
+    <h1>Temukan Tempat Belajar Favoritmu</h1>
+    <p class="welcome-description">
+      Cari ruang yang nyaman untuk belajar, berdiskusi, dan berkolaborasi.
+    </p>
+  </div>
 
-    <ion-avatar>
-      <img alt ="Silhouette of a person's head" src="assets/icon/Profile.jpg">
-    </ion-avatar>
+  <!-- Banner -->
+  <div class="hero-card">
+    <div class="hero-content">
+      <h2>Ruang yang tepat,<br>ide yang hebat.</h2>
+      <p>Find Your Space, Focus Your Mind.</p>
+    </div>
+  </div>
 
-    <ion-text color="dark">
-      Kelas : B
-      <br>
-      Departemen Teknologi Kebumian
-      <br>
-      Universitas Gadjah Mada
-      <br>
-    </ion-text>
+  <!-- Akses Cepat -->
+  <div class="section-heading">
+    <h2>Akses Cepat</h2>
+  </div>
 
-  </ion-card-content>
-</ion-card>
+  <ion-grid>
+    <ion-row>
+
+      <!-- Peta Lokasi -->
+      <ion-col size="6">
+        <ion-card
+          class="quick-card"
+          button="true"
+          routerLink="/tabs/maps">
+
+          <ion-card-content>
+            <ion-icon name="map-outline"></ion-icon>
+            <h3>Peta Lokasi</h3>
+            <p>Temukan tempat belajar</p>
+          </ion-card-content>
+
+        </ion-card>
+      </ion-col>
+
+      <!-- Tambah Lokasi -->
+      <ion-col size="6">
+        <ion-card
+          class="quick-card"
+          button="true"
+          routerLink="/createpoint">
+
+          <ion-card-content>
+            <ion-icon name="add-circle-outline"></ion-icon>
+            <h3>Tambah Lokasi</h3>
+            <p>Bagikan tempat favoritmu</p>
+          </ion-card-content>
+
+        </ion-card>
+      </ion-col>
+
+    </ion-row>
+  </ion-grid>
+
+  <!-- Kategori StudySpot -->
+  <div class="section-heading">
+    <h2>Kategori StudySpot</h2>
+    <p>Pilih tempat sesuai kebutuhanmu.</p>
+  </div>
+
+  <ion-list lines="none">
+
+    <!-- Individual Study Space -->
+    <ion-item
+      button="true"
+      routerLink="/tabs/tab2"
+      [queryParams]="{ category: 'Individual Study Space' }">
+
+      <ion-icon name="book-outline" slot="start"></ion-icon>
+
+      <ion-label>
+        <h3>Individual Study Space</h3>
+        <p>Tempat belajar mandiri.</p>
+      </ion-label>
+
+      <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+    </ion-item>
+
+    <!-- Collaborative Study Space -->
+    <ion-item
+      button="true"
+      routerLink="/tabs/tab2"
+      [queryParams]="{ category: 'Collaborative Study Space' }">
+
+      <ion-icon name="people-outline" slot="start"></ion-icon>
+
+      <ion-label>
+        <h3>Collaborative Study Space</h3>
+        <p>Tempat belajar bersama.</p>
+      </ion-label>
+
+      <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+    </ion-item>
+
+    <!-- Outdoor Study Space -->
+    <ion-item
+      button="true"
+      routerLink="/tabs/tab2"
+      [queryParams]="{ category: 'Outdoor Study Space' }">
+
+      <ion-icon name="leaf-outline" slot="start"></ion-icon>
+
+      <ion-label>
+        <h3>Outdoor Study Space</h3>
+        <p>Tempat belajar di ruang terbuka.</p>
+      </ion-label>
+
+      <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+    </ion-item>
+
+    <!-- Coworking Space -->
+    <ion-item
+      button="true"
+      routerLink="/tabs/tab2"
+      [queryParams]="{ category: 'Coworking Space' }">
+
+      <ion-icon name="laptop-outline" slot="start"></ion-icon>
+
+      <ion-label>
+        <h3>Coworking Space</h3>
+        <p>Tempat bekerja dan berkolaborasi.</p>
+      </ion-label>
+
+      <ion-icon name="chevron-forward-outline" slot="end"></ion-icon>
+    </ion-item>
+
+  </ion-list>
+
+  <!-- Footer -->
+  <div class="footer-text">
+    <p>StudySpot UGM © 2026</p>
+  </div>
+
 </ion-content>

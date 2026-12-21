@@ -4,17 +4,24 @@ import { ref, push, onValue, remove, get, update } from 'firebase/database';
 import { database } from './firebase.service';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class DataService {
 
   // Save a new point
   savePoint(point: {
-    name: string,
-    coordinates: string,
-    description: string
-  }) {
+    name: string;
+    coordinates: string;
+    description: string;
+    category?: string;
+    image?: string;
 
+    // Fasilitas StudySpot
+    capacity?: number | null;
+    wifi?: string;
+    outlet?: string;
+    noiseLevel?: string;
+  }) {
     const pointsRef = ref(database, 'points');
 
     return push(pointsRef, point);
@@ -22,11 +29,9 @@ export class DataService {
 
   // Get all points from Firebase
   getPoints() {
-
     const pointsRef = ref(database, 'points');
 
     return new Promise((resolve, reject) => {
-
       onValue(
         pointsRef,
         (snapshot) => {
@@ -35,9 +40,11 @@ export class DataService {
         },
         (error) => {
           reject(error);
+        },
+        {
+          onlyOnce: true,
         }
       );
-
     });
   }
 
@@ -67,13 +74,20 @@ export class DataService {
   updatePoint(
     key: string,
     point: {
-      name: string,
-      coordinates: string,
-      description?: string
-    }
+      name: string;
+      coordinates: string;
+      description?: string;
+      category?: string;
+      image?: string;
+
+      // Fasilitas StudySpot
+      capacity?: number | null;
+      wifi?: string;
+      outlet?: string;
+      noiseLevel?: string;
+    },
   ) {
     const pointRef = ref(database, `points/${key}`);
     return update(pointRef, point);
   }
-
 }

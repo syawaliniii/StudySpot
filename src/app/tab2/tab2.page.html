@@ -1,196 +1,290 @@
+
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      Jadwal Kuliah
+      <strong>StudySpot</strong>
     </ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content [fullscreen]="true">
-  <ion-accordion-group>
-  <ion-accordion value="first">
-    <ion-item slot="header" color="light">
-      <ion-label>Senin</ion-label>
-    </ion-item>
-    <div class="ion-padding" slot="content">
-      <ion-grid>
-          <ion-row>
-            <ion-col>Mata Kuliah:</ion-col>
-            <ion-col>Agama Islam</ion-col>
-            </ion-row>
-            <ion-row>
-            <ion-col>Jam:</ion-col>
-            <ion-col>09.00 - 10.40</ion-col>
-            </ion-row>
-            <ion-row>
-              <ion-col>Dosen:</ion-col>
-            <ion-col>Agus Kurniawan, S.T., M.T., Ph.D.</ion-col>
-            </ion-row>
-        </ion-grid>
 
-        <ion-grid>
-          <ion-row>
-            <ion-col>Mata Kuliah:</ion-col>
-            <ion-col>Pancasila</ion-col>
-            </ion-row>
-            <ion-row>
-            <ion-col>Jam:</ion-col>
-            <ion-col>11.15 - 12.55</ion-col>
-            </ion-row>
-            <ion-row>
-              <ion-col>Dosen:</ion-col>
-            <ion-col>Sri Yulita Pramulia Panani, S.Fil., M.Phil.</ion-col>
-            </ion-row>
-        </ion-grid>
+  <div class="ion-padding">
 
-        <ion-grid>
-          <ion-row>
-            <ion-col>Mata Kuliah:</ion-col>
-            <ion-col>Kewarganegaraan</ion-col>
-            </ion-row>
-            <ion-row>
-            <ion-col>Jam:</ion-col>
-            <ion-col>13.00 - 14.40</ion-col>
-            </ion-row>
-            <ion-row>
-              <ion-col>Dosen:</ion-col>
-            <ion-col>Prof. Dr. Armaidy Armawi, M.Si.</ion-col>
-            </ion-row>
-        </ion-grid>
+    <!-- Header Halaman -->
+    <div class="welcome-section">
+      <h2>Temukan Tempat Belajarmu!</h2>
+      <p>
+        Jelajahi berbagai tempat belajar dan coworking
+        di lingkungan Universitas Gadjah Mada.
+      </p>
     </div>
-  </ion-accordion>
 
-  <ion-accordion value="second">
-    <ion-item slot="header" color="light">
-      <ion-label>Selasa</ion-label>
+    <!-- Pencarian -->
+    <ion-searchbar
+      [(ngModel)]="searchTerm"
+      placeholder="Cari nama tempat belajar..."
+      animated="true">
+    </ion-searchbar>
+
+    <!-- Filter Kategori -->
+    <ion-item lines="none" class="filter-item">
+      <ion-select
+        label="Filter Kategori"
+        labelPlacement="stacked"
+        [(ngModel)]="selectedCategory"
+        interface="popover">
+
+        <ion-select-option value="Semua">
+          Semua Kategori
+        </ion-select-option>
+
+        <ion-select-option value="Individual Study Space">
+          Individual Study Space
+        </ion-select-option>
+
+        <ion-select-option value="Collaborative Study Space">
+          Collaborative Study Space
+        </ion-select-option>
+
+        <ion-select-option value="Outdoor Study Space">
+          Outdoor Study Space
+        </ion-select-option>
+
+        <ion-select-option value="Coworking Space">
+          Coworking Space
+        </ion-select-option>
+
+      </ion-select>
     </ion-item>
-    <div class="ion-padding" slot="content">
-      <ion-grid>
-          <ion-row>
-            <ion-col>Mata Kuliah:</ion-col>
-            <ion-col>Praktikum PGPBL</ion-col>
-            </ion-row>
-            <ion-row>
-            <ion-col>Jam:</ion-col>
-            <ion-col>11.00 - 13.00</ion-col>
-            </ion-row>
-            <ion-row>
-              <ion-col>Dosen:</ion-col>
-            <ion-col>Raden Muhammad Anshori, S.Si., M.Sc.</ion-col>
-            </ion-row>
-        </ion-grid>
+
+    <!-- Jumlah StudySpot -->
+    <div class="section-heading">
+      <h2>Daftar StudySpot</h2>
+      <p>{{ filteredPoints.length }} tempat ditemukan</p>
     </div>
-  </ion-accordion>
 
-  <ion-accordion value="third">
-    <ion-item slot="header" color="light">
-      <ion-label>Rabu</ion-label>
-    </ion-item>
-    <div class="ion-padding" slot="content">
-      <ion-grid>
-          <ion-row>
-            <ion-col>Mata Kuliah:</ion-col>
-            <ion-col>Ide Kreatif dan Kewirausahaan</ion-col>
-            </ion-row>
-            <ion-row>
-            <ion-col>Jam:</ion-col>
-            <ion-col>11:10 - 12:50</ion-col>
-            </ion-row>
-            <ion-row>
-              <ion-col>Dosen:</ion-col>
-            <ion-col>Dr. Barandi Sapta Widartono, S.Si., M.Si., M.Sc.</ion-col>
-            </ion-row>
-        </ion-grid>
+    <!-- Daftar StudySpot -->
+    <ion-card
+      *ngFor="let point of filteredPoints"
+      class="studyspot-card">
 
-        <ion-grid>
-          <ion-row>
-            <ion-col>Mata Kuliah:</ion-col>
-            <ion-col>Praktikum SDGL</ion-col>
-            </ion-row>
-            <ion-row>
-            <ion-col>Jam:</ion-col>
-            <ion-col>13.00 - 16.00</ion-col>
-            </ion-row>
-            <ion-row>
-              <ion-col>Dosen:</ion-col>
-            <ion-col>Ade Febri Sandhini Putri, S.Si., M.Sc.</ion-col>
-            </ion-row>
-        </ion-grid>
-    </div>
-  </ion-accordion>
+      <!-- Foto StudySpot -->
+      <div class="studyspot-image">
+        <img
+          *ngIf="point.image"
+          [src]="point.image"
+          [alt]="'Foto ' + point.name"
+          style="
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+          "
+        />
 
-  <ion-accordion value="fourth">
-    <ion-item slot="header" color="light">
-      <ion-label>Kamis</ion-label>
-    </ion-item>
-    <div class="ion-padding" slot="content">
-      <ion-grid>
-          <ion-row>
-            <ion-col>Mata Kuliah:</ion-col>
-            <ion-col>Metodologi Penelitian</ion-col>
-            </ion-row>
-            <ion-row>
-            <ion-col>Jam:</ion-col>
-            <ion-col>11:10 - 12:50</ion-col>
-            </ion-row>
-            <ion-row>
-              <ion-col>Dosen:</ion-col>
-            <ion-col>Dr. Like Indrawati, S.Si., M.Sc.</ion-col>
-            </ion-row>
-        </ion-grid>
-
-        <ion-grid>
-          <ion-row>
-            <ion-col>Mata Kuliah:</ion-col>
-            <ion-col>Praktikum PPK</ion-col>
-            </ion-row>
-            <ion-row>
-            <ion-col>Jam:</ion-col>
-            <ion-col>13.00 - 15.00</ion-col>
-            </ion-row>
-            <ion-row>
-              <ion-col>Dosen:</ion-col>
-            <ion-col>Dr. Like Indrawati, S.Si., M.Sc.</ion-col>
-            </ion-row>
-        </ion-grid>
-    </div>
-  </ion-accordion>
-
-  <ion-accordion value="fifth">
-    <ion-item slot="header" color="light">
-      <ion-label>Jumat</ion-label>
-    </ion-item>
-    <div class="ion-padding" slot="content"><ion-grid>
-          <ion-row>
-            <ion-col>Mata Kuliah:</ion-col>
-            <ion-col>Bahasa Indonesia</ion-col>
-            </ion-row>
-            <ion-row>
-            <ion-col>Jam:</ion-col>
-            <ion-col>07:15 - 08:55</ion-col>
-            </ion-row>
-            <ion-row>
-              <ion-col>Dosen:</ion-col>
-            <ion-col>Arum Rindu Sekar Kasih</ion-col>
-            </ion-row>
-        </ion-grid>
-
-        <ion-grid>
-          <ion-row>
-            <ion-col>Mata Kuliah:</ion-col>
-            <ion-col>Praktikum ASDA</ion-col>
-            </ion-row>
-            <ion-row>
-            <ion-col>Jam:</ion-col>
-            <ion-col>13.00 - 15.00</ion-col>
-            </ion-row>
-            <ion-row>
-              <ion-col>Dosen:</ion-col>
-            <ion-col>Dr. Like Indrawati, S.Si., M.Sc.</ion-col>
-            </ion-row>
-        </ion-grid>
+        <div
+          *ngIf="!point.image"
+          style="
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f0f0f0;
+            color: #777;
+          ">
+          <div class="ion-text-center">
+            <ion-icon name="image-outline" size="large"></ion-icon>
+            <p>Foto belum tersedia</p>
+          </div>
+        </div>
       </div>
-  </ion-accordion>
 
-</ion-accordion-group>
+      <ion-card-header>
+
+        <ion-card-title>
+          {{ point.name }}
+        </ion-card-title>
+
+        <ion-card-subtitle>
+          <ion-icon name="bookmark-outline"></ion-icon>
+          {{ point.category || 'Kategori belum tersedia' }}
+        </ion-card-subtitle>
+
+      </ion-card-header>
+
+      <ion-card-content>
+
+        <!-- Deskripsi Singkat -->
+        <p class="studyspot-description">
+          {{ point.description || 'Belum ada deskripsi tempat.' }}
+        </p>
+
+        <!-- Tombol Detail -->
+        <ion-button
+          expand="block"
+          fill="outline"
+          (click)="toggleDetail(point.key)">
+
+          <ion-icon
+            name="information-circle-outline"
+            slot="start">
+          </ion-icon>
+
+          {{ selectedPointKey === point.key ? 'Tutup Detail' : 'Lihat Detail' }}
+
+        </ion-button>
+
+        <!-- Detail Lengkap -->
+        <div
+          *ngIf="selectedPointKey === point.key"
+          class="detail-section">
+
+          <div class="detail-heading">
+            <h2>Informasi StudySpot</h2>
+            <p>Informasi lengkap mengenai tempat belajar ini.</p>
+          </div>
+
+          <!-- Foto Detail -->
+          <div *ngIf="point.image" style="margin-bottom: 15px;">
+            <h3>Foto Lokasi</h3>
+            <img
+              [src]="point.image"
+              [alt]="'Foto ' + point.name"
+              style="
+                width: 100%;
+                max-height: 250px;
+                object-fit: cover;
+                border-radius: 12px;
+              "
+            />
+          </div>
+
+          <!-- Nama Tempat -->
+          <ion-item lines="none">
+            <ion-icon name="business-outline" slot="start"></ion-icon>
+            <ion-label class="ion-text-wrap">
+              <h3>Nama Tempat</h3>
+              <p>{{ point.name }}</p>
+            </ion-label>
+          </ion-item>
+
+          <!-- Kategori -->
+          <ion-item lines="none">
+            <ion-icon name="bookmark-outline" slot="start"></ion-icon>
+            <ion-label class="ion-text-wrap">
+              <h3>Kategori</h3>
+              <p>{{ point.category || 'Belum tersedia' }}</p>
+            </ion-label>
+          </ion-item>
+
+          <!-- Koordinat -->
+          <ion-item lines="none">
+            <ion-icon name="location-outline" slot="start"></ion-icon>
+            <ion-label class="ion-text-wrap">
+              <h3>Koordinat Lokasi</h3>
+              <p>{{ point.coordinates || 'Belum tersedia' }}</p>
+            </ion-label>
+          </ion-item>
+
+          <!-- Deskripsi -->
+          <ion-item lines="none">
+            <ion-icon name="document-text-outline" slot="start"></ion-icon>
+            <ion-label class="ion-text-wrap">
+              <h3>Deskripsi Lengkap</h3>
+              <p>{{ point.description || 'Belum ada deskripsi.' }}</p>
+            </ion-label>
+          </ion-item>
+
+          <!-- Informasi Fasilitas -->
+          <div class="facility-detail">
+
+            <h3>Fasilitas dan Kenyamanan</h3>
+
+            <!-- Kapasitas -->
+            <ion-item lines="none">
+              <ion-icon name="people-outline" slot="start"></ion-icon>
+              <ion-label class="ion-text-wrap">
+                <h3>Kapasitas Tempat</h3>
+                <p>
+                  {{ point.capacity != null ? point.capacity + ' orang' : 'Belum diisi' }}
+                </p>
+              </ion-label>
+            </ion-item>
+
+            <!-- WiFi -->
+            <ion-item lines="none">
+              <ion-icon name="wifi-outline" slot="start"></ion-icon>
+              <ion-label class="ion-text-wrap">
+                <h3>Ketersediaan WiFi</h3>
+                <p>{{ point.wifi || 'Belum diisi' }}</p>
+              </ion-label>
+            </ion-item>
+
+            <!-- Stopkontak -->
+            <ion-item lines="none">
+              <ion-icon name="flash-outline" slot="start"></ion-icon>
+              <ion-label class="ion-text-wrap">
+                <h3>Ketersediaan Stopkontak</h3>
+                <p>{{ point.outlet || 'Belum diisi' }}</p>
+              </ion-label>
+            </ion-item>
+
+            <!-- Tingkat Kebisingan -->
+            <ion-item lines="none">
+              <ion-icon name="volume-medium-outline" slot="start"></ion-icon>
+              <ion-label class="ion-text-wrap">
+                <h3>Tingkat Kebisingan</h3>
+                <p>{{ point.noiseLevel || 'Belum diisi' }}</p>
+              </ion-label>
+            </ion-item>
+
+          </div>
+
+        </div>
+
+        <!-- Tombol Edit -->
+        <ion-button
+          expand="block"
+          color="warning"
+          fill="outline"
+          (click)="editPoint(point)">
+
+          <ion-icon name="create-outline" slot="start"></ion-icon>
+          Edit StudySpot
+
+        </ion-button>
+
+        <!-- Tombol Hapus -->
+        <ion-button
+          expand="block"
+          color="danger"
+          fill="outline"
+          (click)="deletePoint(point)">
+
+          <ion-icon name="trash-outline" slot="start"></ion-icon>
+          Hapus StudySpot
+
+        </ion-button>
+
+      </ion-card-content>
+
+    </ion-card>
+
+    <!-- Jika Tidak Ada Data -->
+    <div
+      *ngIf="filteredPoints.length === 0"
+      class="ion-text-center ion-padding empty-state">
+
+      <ion-icon name="search-outline" size="large"></ion-icon>
+
+      <h3>StudySpot Tidak Ditemukan</h3>
+
+      <p>
+        Coba gunakan kata kunci atau kategori lainnya.
+      </p>
+
+    </div>
+
+  </div>
+
 </ion-content>

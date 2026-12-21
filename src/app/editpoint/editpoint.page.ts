@@ -1,3 +1,4 @@
+
 import { Component, OnInit, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import * as L from 'leaflet';
@@ -10,7 +11,6 @@ import { DataService } from '../data.service';
   standalone: false,
 })
 export class EditpointPage implements OnInit {
-
   private router = inject(Router);
   private dataService = inject(DataService);
 
@@ -19,20 +19,43 @@ export class EditpointPage implements OnInit {
 
   key: string = '';
   name: string = '';
+  category: string = '';
   coordinates: string = '';
   description: string = '';
+  image: string = '';
   loading: boolean = true;
 
-  constructor() { }
+  // Fasilitas StudySpot
+  capacity: number | null = null;
+  wifi: string = '';
+  outlet: string = '';
+  noiseLevel: string = '';
+
+  constructor() {}
 
   ngOnInit() {
     this.key = history.state?.key || '';
+    const point = history.state?.point;
 
-    if (this.key) {
+    if (this.key && point) {
+      this.name = point.name || '';
+      this.category = point.category || '';
+      this.coordinates = point.coordinates || '';
+      this.description = point.description || '';
+      this.image = point.image || '';
+
+      // Mengambil data fasilitas
+      this.capacity = point.capacity ?? null;
+      this.wifi = point.wifi || '';
+      this.outlet = point.outlet || '';
+      this.noiseLevel = point.noiseLevel || '';
+
+      this.loading = false;
+    } else if (this.key) {
       this.loadPoint();
     } else {
       this.loading = false;
-      console.error('Key point tidak ditemukan.');
+      console.error('Key StudySpot tidak ditemukan.');
     }
   }
 
@@ -42,8 +65,16 @@ export class EditpointPage implements OnInit {
 
       if (point) {
         this.name = point.name || '';
+        this.category = point.category || '';
         this.coordinates = point.coordinates || '';
         this.description = point.description || '';
+        this.image = point.image || '';
+
+        // Mengambil data fasilitas
+        this.capacity = point.capacity ?? null;
+        this.wifi = point.wifi || '';
+        this.outlet = point.outlet || '';
+        this.noiseLevel = point.noiseLevel || '';
       } else {
         console.error('Data point tidak ditemukan.');
       }
@@ -51,10 +82,47 @@ export class EditpointPage implements OnInit {
       console.error('Gagal mengambil data point:', error);
     } finally {
       this.loading = false;
+
+      if (this.coordinates) {
+        setTimeout(() => {
+          this.initializeMap();
+        }, 150);
+      }
     }
   }
 
-  // Membuat peta setelah halaman selesai ditampilkan
+  // Memilih foto StudySpot
+  onImageSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      alert('File harus berupa gambar.');
+      input.value = '';
+      return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+      alert('Ukuran foto maksimal 2 MB.');
+      input.value = '';
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      this.image = String(reader.result);
+    };
+
+    reader.onerror = () => {
+      alert('Foto gagal dibaca. Silakan coba lagi.');
+    };
+
+    reader.readAsDataURL(file);
+  }
+
   ionViewDidEnter() {
     if (!this.loading && this.coordinates && !this.map) {
       setTimeout(() => {
@@ -63,6 +131,7 @@ export class EditpointPage implements OnInit {
     }
   }
 
+  // Inisialisasi peta
   initializeMap() {
     if (this.map) {
       this.map.invalidateSize();
@@ -96,23 +165,16 @@ export class EditpointPage implements OnInit {
       17
     );
 
-    L.tileLayer(
-      'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-      {
-        attribution: '&copy; OpenStreetMap contributors'
-      }
-    ).addTo(this.map);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+    }).addTo(this.map);
 
-    this.marker = L.marker(
-      [coords[0], coords[1]],
-      { draggable: true }
-    ).addTo(this.map);
+    this.marker = L.marker([coords[0], coords[1]], {
+      draggable: true,
+    }).addTo(this.map);
 
-    this.marker.bindPopup(
-      'Geser marker untuk mengubah lokasi'
-    );
+    this.marker.bindPopup('Geser marker untuk mengubah lokasi');
 
-    // Memperbarui koordinat saat marker digeser
     this.marker.on('dragend', () => {
       const position = this.marker.getLatLng();
 
@@ -120,7 +182,6 @@ export class EditpointPage implements OnInit {
         `${position.lat.toFixed(9)},${position.lng.toFixed(9)}`;
     });
 
-    // Memindahkan marker dengan mengeklik peta
     this.map.on('click', (event: L.LeafletMouseEvent) => {
       this.marker.setLatLng(event.latlng);
 
@@ -133,6 +194,7 @@ export class EditpointPage implements OnInit {
     }, 200);
   }
 
+  // Menyimpan perubahan StudySpot
   async updatePoint() {
     if (!this.key) {
       alert('ID point tidak ditemukan. Buka Edit dari halaman Maps.');
@@ -162,11 +224,19 @@ export class EditpointPage implements OnInit {
     try {
       await this.dataService.updatePoint(this.key, {
         name: this.name.trim(),
+        category: this.category,
         coordinates: `${coords[0]},${coords[1]}`,
-        description: this.description.trim()
+        description: this.description.trim(),
+        image: this.image,
+
+        // Menyimpan fasilitas StudySpot
+        capacity: this.capacity,
+        wifi: this.wifi,
+        outlet: this.outlet,
+        noiseLevel: this.noiseLevel,
       });
 
-      alert('Point berhasil diperbarui.');
+      alert('StudySpot berhasil diperbarui.');
 
       if (this.map) {
         this.map.remove();
@@ -174,9 +244,10 @@ export class EditpointPage implements OnInit {
       }
 
       this.router.navigate(['/tabs/maps']);
+
     } catch (error) {
       console.error('Gagal memperbarui point:', error);
-      alert('Point gagal diperbarui. Silakan coba lagi.');
+      alert('StudySpot gagal diperbarui. Silakan coba lagi.');
     }
   }
 
@@ -186,5 +257,4 @@ export class EditpointPage implements OnInit {
       this.map = undefined as any;
     }
   }
-
 }

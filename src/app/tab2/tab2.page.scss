@@ -1,0 +1,222 @@
+
+/* Background halaman */
+ion-content {
+  --background: #f4f8f5;
+}
+
+/* Header halaman */
+.welcome-section {
+  margin: 16px 4px 22px;
+
+  h2 {
+    font-size: 25px;
+    font-weight: 800;
+    color: #234c38;
+    letter-spacing: -0.5px;
+    margin-bottom: 9px;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #718078;
+  }
+}
+
+/* Searchbar */
+ion-searchbar {
+  --background: #ffffff;
+  --color: #234c38;
+  --placeholder-color: #9aa79f;
+  --icon-color: #478365;
+  --border-radius: 15px;
+  --box-shadow: 0 3px 12px rgba(35, 76, 56, 0.06);
+
+  padding: 5px 0 12px;
+}
+
+/* Filter kategori */
+.filter-item {
+  --background: #ffffff;
+  --border-radius: 14px;
+  --padding-start: 13px;
+  --inner-padding-end: 12px;
+
+  margin: 12px 0 20px;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(35, 76, 56, 0.05);
+}
+
+/* Judul daftar */
+.section-heading {
+  margin: 25px 4px 14px;
+
+  h2 {
+    font-size: 20px;
+    font-weight: 800;
+    color: #234c38;
+    margin-bottom: 7px;
+  }
+
+  p {
+    font-size: 13px;
+    color: #849188;
+    margin-top: 0;
+  }
+}
+
+/* Kartu StudySpot */
+.studyspot-card {
+  margin: 15px 0;
+  border-radius: 19px;
+  background: #ffffff;
+  box-shadow: 0 5px 17px rgba(30, 80, 50, 0.07);
+  border: 1px solid #e8f0e9;
+  overflow: hidden;
+
+  ion-card-header {
+    padding: 15px 16px 8px;
+  }
+
+  ion-card-title {
+    color: #234c38;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.4;
+  }
+
+  ion-card-subtitle {
+    color: #478365;
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  ion-card-content {
+    padding: 10px 16px 16px;
+  }
+}
+
+/* Foto StudySpot */
+.studyspot-image {
+  width: 100%;
+  height: 210px;
+  overflow: hidden;
+  background: #edf4ee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  div {
+    text-align: center;
+    color: #80a88c;
+  }
+
+  ion-icon {
+    font-size: 46px;
+  }
+
+  p {
+    font-size: 13px;
+    margin-top: 8px;
+  }
+}
+
+/* Deskripsi */
+.studyspot-description {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #65736a;
+  margin-bottom: 16px;
+}
+
+/* Bagian detail */
+.detail-section {
+  background: #f4f8f5;
+  border: 1px solid #e8f0e9;
+  border-radius: 15px;
+  padding: 11px;
+  margin: 15px 0;
+
+  ion-item {
+    --background: transparent;
+    --padding-start: 5px;
+    --inner-padding-end: 5px;
+    --min-height: 65px;
+  }
+
+  ion-icon {
+    color: #39845b;
+    font-size: 21px;
+  }
+
+  h3 {
+    font-size: 13px;
+    font-weight: 800;
+    color: #315b43;
+  }
+
+  p {
+    font-size: 13px;
+    color: #66736a;
+    line-height: 1.5;
+    white-space: normal;
+  }
+}
+
+/* Judul detail */
+.detail-heading {
+  padding: 10px 8px 5px;
+
+  h2 {
+    font-size: 17px;
+    font-weight: 800;
+    color: #234c38;
+  }
+
+  p {
+    font-size: 12px;
+    color: #849188;
+  }
+}
+
+/* Tombol */
+.studyspot-card ion-button {
+  margin-top: 10px;
+  --border-radius: 11px;
+  font-weight: 700;
+  font-size: 13px;
+  min-height: 40px;
+}
+
+/* Tampilan ketika data kosong */
+.empty-state {
+  padding: 48px 15px 35px;
+
+  ion-icon {
+    color: #80a88c;
+    font-size: 54px;
+  }
+
+  h3 {
+    color: #315b43;
+    font-size: 18px;
+    font-weight: 800;
+    margin-top: 14px;
+  }
+
+  p {
+    color: #849188;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+}
